@@ -1,0 +1,7 @@
+{
+  "name": "trueshifts-native-android",
+  "private": true,
+  "scripts": {
+    "android": "node scripts/android.mjs"
+  }
+}

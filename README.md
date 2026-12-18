@@ -2,6 +2,12 @@
 
 Kotlin and Jetpack Compose. Open the folder containing `settings.gradle` in Android Studio. Use JDK 17 or 21, Android SDK 36 and an API 26+ emulator. Let Gradle sync and run **app**. SDK discovery uses Android Studio's local.properties or ANDROID_HOME. The first build requires network access to resolve dependencies.
 
+## Run from Terminal on macOS
+
+With Node.js 18+ and npm installed, run `npm run android -- --list-devices` in this folder. Enter the number beside the emulator or authorized device. The launcher starts a stopped emulator if needed, builds with Gradle and installs the debug app only on the selected target. It has no npm dependencies.
+
+For a shortcut use `npm run android -- --device Pixel_7_Pro` or pass a connected device serial. With a single running emulator, `npm run android` reuses it. Android Studio and Gradle work independently of this optional launcher.
+
 ## Continuous integration
 
 The pull request workflow compiles the debug app and instrumentation suite and runs JVM tests. Run the UI test separately on an isolated emulator with only the intended test emulator connected. Keep signing keys off the runner.
