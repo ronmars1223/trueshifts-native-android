@@ -11,3 +11,14 @@ local.properties
 google-services.json
 *.iml
 .DS_Store
+
+node_modules/
+coverage/
+*.log
+.metro-health-check*
+*.jsbundle
+Pods/
+.xcode.env.local
+.cxx/
+*.hprof
+*.xcuserdatad/

@@ -3,16 +3,23 @@ on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - run: ./gradlew assembleDebug testDebugUnitTest assembleDebugAndroidTest
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+      - run: ./gradlew :app:assembleDebug :app:assemblePreview :app:assemblePreviewAndroidTest -PreactNativeArchitectures=arm64-v8a
+        working-directory: android
