@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun Today() {
     val context = LocalContext.current
+    val demo = remember { DemoRatings(context.assets.open("performance.json").bufferedReader().use { it.readText() }) }
+    var profile by remember { mutableStateOf(false) }
     var mode by rememberSaveable { mutableStateOf(Scenario.Roster) }
     var menu by remember { mutableStateOf(false) }
     var roster by remember { mutableStateOf<Roster?>(null) }
@@ -70,12 +72,21 @@ private fun Today() {
         }
     }
     val type = MaterialTheme.typography
+    if (profile) {
+        Profile(demo) { profile = false }
+        return
+    }
     Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.DateRange, null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(8.dp))
             Text("True Shifts", Modifier.weight(1f), style = type.titleMedium, fontWeight = Bold)
+            if (roster != null) {
+                IconButton(onClick = { profile = true }) {
+                    Icon(Icons.Default.AccountCircle, "My profile", tint = MaterialTheme.colorScheme.primary)
+                }
+            }
             Box {
                 TextButton(onClick = { menu = true }) {
                     Text("Demo")
