@@ -138,18 +138,18 @@ private fun Week(data: Roster, day: LocalDate, choose: (Int) -> Unit) {
         RoundedCornerShape(24.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Hi, " + data.name.substringBefore(' '), color = Color.White, style = type.headlineMedium, fontWeight = Bold)
         Text(day.format(longDate) + " · Auckland", color = Color.White, style = type.bodyMedium)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             repeat(7) { i ->
                 val date = data.today.plusDays(i.toLong())
                 val active = day == date
                 val ink = if (active) navy else Color.White
                 val count = data.jobs(date).size
-                Column(Modifier.widthIn(min = 42.dp)
+                Column(Modifier.widthIn(min = 39.dp)
                     .background(Color.White.copy(alpha = if (active) 1f else 0.1f), RoundedCornerShape(14.dp))
                     .semantics(mergeDescendants = true) {
                         selected = active
                         contentDescription = date.format(longDate) + ", $count shifts"
-                    }.clickable { choose(i) }.padding(horizontal = 4.dp, vertical = 10.dp),
+                    }.clickable { choose(i) }.padding(horizontal = 2.dp, vertical = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(date.format(shortDate), color = ink, style = type.labelMedium)
                     Text(date.dayOfMonth.toString(), color = ink, style = type.titleMedium, fontWeight = Bold)
