@@ -84,7 +84,7 @@ android {
         applicationId "example.trueshifts.preview"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
+        versionCode 4
         versionName "0.1.0"
     }
     buildTypes {
