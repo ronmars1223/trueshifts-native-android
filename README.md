@@ -16,6 +16,8 @@ npm run android -- --list-devices
 
 Select your emulator or authorized phone in the React Native picker. Run `npm run preview` for a standalone debug-signed preview in `android/app/build/outputs/apk/preview/`. With only a disposable emulator connected, run `cd android && ./gradlew :app:connectedPreviewAndroidTest` to test the profile and capture fictional screenshots.
 
+On a cold emulator start, the debug install waits up to three minutes for Android and its package manager to be ready. If the React Native CLI times out before the emulator connects to ADB, start it in Android Studio’s Device Manager first, then run the same command.
+
 The CLI normally opens Metro. If needed, run `npm start` in a separate terminal in this repository. Stop Metro with Control-C before switching repositories, since both use port 8081. The preview uses `example.trueshifts.preview` and build 4. Use a test device for development.
 
 ## My shifts
