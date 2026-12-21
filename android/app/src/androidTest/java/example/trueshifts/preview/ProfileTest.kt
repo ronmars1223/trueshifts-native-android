@@ -17,7 +17,15 @@ class ProfileTest {
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val context = inst.targetContext
     private val device = UiDevice.getInstance(inst)
-    private fun button(title: String) = checkNotNull(device.wait(Until.findObject(By.desc(title)), 10000)) { title }
+    private fun button(title: String): androidx.test.uiautomator.UiObject2 {
+        repeat(7) {
+            val control = device.wait(Until.findObject(By.desc(title)), 1400)
+            if (control != null && control.visibleBounds.height() > 30) return control
+            if (title == "Demo worker")
+                device.swipe(320, device.displayHeight * 3 / 4, 320, device.displayHeight / 3, 35)
+        }
+        error(title)
+    }
     private fun text(title: String) = checkNotNull(device.wait(Until.findObject(By.text(title)), 6000)) { title }
     private fun capture(name: String) {
         device.waitForIdle()
