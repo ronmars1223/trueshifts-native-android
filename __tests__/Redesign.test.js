@@ -2,8 +2,8 @@ import React from 'react';
 import {AccessibilityInfo, Animated} from 'react-native';
 import {act,fireEvent,render,screen} from '@testing-library/react-native';
 import App from '../App';
-import {Theme,theme} from '../src/ui';
-import {ShiftMenu} from '../src/ShiftMenu';
+import {Theme,theme} from '../src/components/ui';
+import {ShiftMenu} from '../src/pages/Shifts/ShiftMenu';
 
 jest.mock('react-native-safe-area-context', () => {
   const {View} = require('react-native');

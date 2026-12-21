@@ -42,6 +42,28 @@ class ReviewTest {
         }
         image.recycle()
     }
+    @Test fun approvalDemo() {
+        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        text("Harbour Logistics")
+        for ((page, heading) in listOf("Onboarding" to "My details", "Internal hours" to "Record internal hours",
+            "Training" to "Training invitations", "Experience" to "Skills and feedback", "Expenses" to "Placement expenses")) {
+            tap("More")
+            check(ui.wait(Until.hasObject(By.desc("Cancel")), 4000))
+            ui.waitForIdle()
+            tap(page)
+            text(heading)
+            capture(page)
+            // The hours editor also contains a Training button. Start every check from Shifts.
+            tap("Back")
+            text("Harbour Logistics")
+        }
+        tap("Open web backup")
+        text("Web backup")
+        capture("Backup")
+        tap("Back to demo")
+    }
+
     @Test fun review() {
         val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
