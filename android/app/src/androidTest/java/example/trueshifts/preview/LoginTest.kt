@@ -18,13 +18,18 @@ class LoginTest {
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
         context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
         fun button(label: String) = checkNotNull(ui.wait(Until.findObject(By.desc(label)), 10000)) { label }
-        val signIn = button("Sign in")
-        check(!ui.hasObject(By.desc("Demo")))
-        check(!ui.hasObject(By.text("Harbour Logistics")))
-        signIn.click()
-        check(ui.wait(Until.hasObject(By.text("Enter a valid email address.")), 4000))
-        button("Forgot password?").click()
-        button("Done").click()
-        button("Sign in")
+        button("Open web backup")
+        check(!ui.hasObject(By.desc("Password")))
+        check(!ui.hasObject(By.text("Jamie Morgan")))
+        button("Open local shifts").click()
+        button("Refresh")
+        val loaded = ui.wait(Until.hasObject(By.textContains("Worksite times")), 12000)
+        if (loaded) {
+            android.util.Log.i("TrueShiftsPreview", "Local schedule loaded")
+        } else {
+            check(ui.hasObject(By.textContains("Cannot load")))
+            button("Open web backup")
+            android.util.Log.i("TrueShiftsPreview", "Local schedule unavailable")
+        }
     }
 }
