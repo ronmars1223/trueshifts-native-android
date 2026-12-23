@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
+import {Modal, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useWindowDimensions} from 'react-native';
 import {Button, useTheme} from '../../components/ui';
 import {Transition} from '../../components/Motion';
 import {Icon} from '../../components/Icon';
@@ -23,14 +23,20 @@ export function ShiftMenu({value, counts, disabled, onChange, compact}) {
 
   function show() {
     if (disabled) return;
-    // Use root coordinates because the translucent modal also covers the status bar.
-    setAnchor({center:width/2,top:(StatusBar.currentHeight || 0)+62});
-    trigger.current?.measure((_,__,w,h,x,y) => {
+    const place = (x,y,w,h) => {
       if (w && h) setAnchor(current => current && {center:x+w/2,top:y+h+8});
-    });
+    };
+    setAnchor({center:width/2,top:(StatusBar.currentHeight || 0)+112});
+    // The translucent Android modal includes the status bar. measureInWindow subtracts it.
+    if (Platform.OS === 'android') {
+      trigger.current?.measure((_,__,w,h,x,y)=>place(x,y,w,h));
+    } else {
+      trigger.current?.measureInWindow(place);
+    }
   }
 
   const menuWidth = Math.min(width-32, 264*Math.max(1,fontScale));
+  const top = Math.min(anchor?.top || 0,Math.max(12,height-180));
   const left = Math.max(16, Math.min(width-menuWidth-16, (anchor?.center || 0)-menuWidth/2));
   return <View ref={trigger} collapsable={false}>
     <Button title="Shift views" disabled={disabled} onPress={show}
@@ -38,7 +44,7 @@ export function ShiftMenu({value, counts, disabled, onChange, compact}) {
       accessibilityState={{expanded:open,disabled:!!disabled}}
       style={[s.row,styles.trigger,{backgroundColor:s.hero.backgroundColor},compact && styles.compact]}>
       {compact ? <Icon name="Views" size={21} color={s.selectedLabel.color}/> : <>
-        <Text style={[s.label,s.selectedLabel]}>{value}</Text>
+        <Text style={[s.label,s.selectedLabel,{fontSize:14}]}>{value}</Text>
         <Icon name={open ? 'Up' : 'Down'} size={16} color={s.selectedLabel.color}/>
       </>}
     </Button>
@@ -47,8 +53,8 @@ export function ShiftMenu({value, counts, disabled, onChange, compact}) {
       <View style={s.flex} accessibilityViewIsModal onAccessibilityEscape={close}>
         <Pressable style={styles.backdrop} accessibilityRole="button"
           accessibilityLabel="Close shift views" onPress={close}/>
-        <Transition style={[s.card,styles.popup,{left,top:anchor.top,width:menuWidth,
-          maxHeight:Math.max(64,height-anchor.top-40)}]}>
+        <Transition style={[s.card,styles.popup,{left,top,width:menuWidth,
+          maxHeight:Math.max(64,height-top-32)}]}>
           <ScrollView bounces={false}>
             {views.map(([name,icon]) => {
               const selected = name === value;
@@ -75,7 +81,7 @@ export function ShiftMenu({value, counts, disabled, onChange, compact}) {
 }
 
 const styles = StyleSheet.create({
-  trigger:{gap:6,paddingHorizontal:13,borderRadius:22},
+  trigger:{gap:4,paddingHorizontal:12,borderRadius:22},
   compact:{width:44,paddingHorizontal:0},
   backdrop:{...StyleSheet.absoluteFillObject,backgroundColor:'rgba(11,18,32,0.22)'},
   popup:{position:'absolute',padding:7,borderRadius:22,boxShadow:'0 8px 26px rgba(11,18,32,0.14)'},

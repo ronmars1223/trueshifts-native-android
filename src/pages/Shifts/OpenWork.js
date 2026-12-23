@@ -27,8 +27,9 @@ export function OpenWork({data, cards, section}) {
         <Icon name="Filter" color={s.label.color} size={19}/><Text style={[s.label,s.selectedLabel]}>Filter</Text>
       </Button>
     </View>
-    <ChoiceStrip contentContainerStyle={s.row}>
-      {choices.map(name => <Chip key={name} title={name} selected={name === filter} onPress={() => setFilter(name)}/>)}
+    <ChoiceStrip contentContainerStyle={[s.row,{flexGrow:1,gap:6}]}>
+      {choices.map(name => <Chip key={name} title={name} selected={name === filter}
+        style={{flexGrow:1,paddingHorizontal:10,minHeight:44}} onPress={() => setFilter(name)}/>)}
     </ChoiceStrip>
     {open && <Menu title="Open work" choices={choices} value={filter} choose={setFilter} close={() => show(false)}/>}
     <Scene screen={filter} style={{gap:12}}>

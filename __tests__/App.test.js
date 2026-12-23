@@ -1,6 +1,6 @@
 import React from 'react';
 import {act, render, screen, fireEvent} from '@testing-library/react-native';
-import App from '../App';
+import App from '../testSupport/StaffFixtureApp';
 
 jest.mock('react-native-safe-area-context', () => {
   const {View} = require('react-native');

@@ -48,6 +48,7 @@ export function theme(dark) {
     chipLabel:{...font,fontWeight:'600',fontSize:14,color:ink,textAlign:'center'},
     selectedLabel:{color:deepBlue},
     circle:{width:44,height:44,borderRadius:22,borderWidth:1,borderColor:line,backgroundColor:paper},
+    inputError:{color:dark ? '#FFB8B8' : '#B42318'},
     field:{...font,color:ink,fontSize:16,minHeight:116,borderRadius:16,borderWidth:1,
       borderColor:dark ? '#52698B' : '#D3DCEC',padding:14,textAlignVertical:'top',backgroundColor:paper},
     menu:{backgroundColor:paper,paddingHorizontal:24,paddingBottom:20,paddingTop:12,

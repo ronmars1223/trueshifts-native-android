@@ -1,7 +1,7 @@
 import React from 'react';
 import {AccessibilityInfo, Animated} from 'react-native';
 import {act,fireEvent,render,screen} from '@testing-library/react-native';
-import App from '../App';
+import App from '../testSupport/StaffFixtureApp';
 import {Theme,theme} from '../src/components/ui';
 import {ShiftMenu} from '../src/pages/Shifts/ShiftMenu';
 
